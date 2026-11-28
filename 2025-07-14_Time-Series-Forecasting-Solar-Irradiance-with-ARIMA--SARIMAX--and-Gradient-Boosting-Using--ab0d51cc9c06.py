@@ -1,15 +1,18 @@
 # Description: Short example for Time Series Forecasting Solar Irradiance with ARIMA SARIMAX and Gradient Boosting Using.
 
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from data_io import read_csv
 from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import TimeSeriesSplit
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.statespace.sarimax import SARIMAX
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 df = read_csv(..., encoding="ISO-8859-1", skiprows=1)
 df.rename(columns={"ObservationTime(LST)": "timestamp"}, inplace=True)
@@ -31,8 +34,6 @@ results = pd.DataFrame(
         "sMAPE": [76.40, 85.30, 86.46],
     }
 )
-
-signalplot.apply(font_family="serif")
 
 # Load and preprocess data
 df = read_csv(
